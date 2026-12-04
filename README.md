@@ -23,3 +23,7 @@ The wider robotics architecture describes a research direction. Autonomous execu
 With a sourced ROS 2 installation containing rclpy and std_msgs, run `python ros2_adapter.py`. It listens for JSON String messages on /ria/scenario and publishes assignment proposals on /ria/assignments. See examples/scenario.json for a sample input. In a separate terminal use `ros2 topic echo /ria/assignments` and publish the sample as a std_msgs/msg/String message. No commands are sent to physical robots; this is a simulation-only planning interface.
 
 `python -m unittest discover -v` checks the pure Python message conversion and allocator. ROS middleware and Gazebo runtime integration have not been verified.
+
+## ROS 2 integration check
+
+Run `python3 ros2_smoke.py` in a sourced ROS 2 Humble environment. The check launches the planner, publishes the sample scenario and verifies its response. [ROS 2 CI results](https://github.com/JVP11/RIA/actions/workflows/ros2.yml). This tests messages, not Gazebo or physical robot control.
