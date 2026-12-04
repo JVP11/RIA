@@ -26,4 +26,4 @@ With a sourced ROS 2 installation containing rclpy and std_msgs, run `python ros
 
 ## ROS 2 integration check
 
-Run `python3 ros2_smoke.py` in a sourced ROS 2 Humble environment. The check launches the planner, publishes the sample scenario and verifies its response. [ROS 2 CI results](https://github.com/JVP11/RIA/actions/workflows/ros2.yml). This tests messages, not Gazebo or physical robot control.
+Run `python3 ros2_smoke.py` in a sourced ROS 2 Jazzy environment. The check launches the planner, publishes the sample scenario and verifies its response. [ROS 2 CI results](https://github.com/JVP11/RIA/actions/workflows/ros2.yml). This tests messages, not Gazebo or physical robot control.
