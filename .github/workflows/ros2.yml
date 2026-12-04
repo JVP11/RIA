@@ -1,0 +1,17 @@
+name: ROS 2 integration
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    container: ros:humble-ros-base
+    env:
+      ROS_DOMAIN_ID: '42'
+      ROS_LOCALHOST_ONLY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          python3 ros2_smoke.py
