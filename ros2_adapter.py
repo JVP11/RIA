@@ -19,8 +19,8 @@ def main():
         def __init__(self):
             super().__init__("ria_simulation_planner")
             self.output = self.create_publisher(String, "/ria/assignments", 10)
-            self.sub = self.create_subscription(String, "/ria/scenario", self.handle, 10)
-        def handle(self, message):
+            self.sub = self.create_subscription(String, "/ria/scenario", self.on_scenario, 10)
+        def on_scenario(self, message):
             output = String()
             try:
                 output.data = plan_message(message.data)
