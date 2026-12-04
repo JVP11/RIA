@@ -1,2 +1,13 @@
+![RIA — COGNITIVE ROBOTICS](portfolio-media/jvp-header.svg)
+
+> Concept exploration; implementation maturity not independently verified.
+
 # RIA
-next-generation cognitive robotics system that integrates multi-agent AI, ROS 2, and Gazebo to enable simulation-first, safety-driven automation. It can plan tasks, generate code, control robots, and continuously improve through analysis, delivering an intelligent, self-evolving Jarvis-like platform.
+
+Cognitive robotics exploration integrating multi-agent planning, ROS 2 and Gazebo, with an emphasis on simulation-first development.
+
+## Intended architecture
+
+Planner → simulation → review → approved execution
+
+This repository describes a research direction. Autonomous execution, code generation and continuous improvement are intended capabilities, not verified features.
