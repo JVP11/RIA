@@ -14,6 +14,12 @@ The wider robotics architecture describes a research direction. Autonomous execu
 
 ## Implemented prototype
 
-`ria.py` implements deterministic greedy task allocation between simulated robots and inspection tasks, with workspace bounds and duplicate-ID validation. Each robot receives at most one task per round. Run `python ria.py` or `python -m unittest discover -v`. The planner uses no flight controller, external commands or real-world actuation. It is not globally optimal and ROS 2/Gazebo integration remains proposed.
+`ria.py` implements deterministic greedy task allocation between simulated robots and inspection tasks, with workspace bounds and duplicate-ID validation. Each robot receives at most one task per round. Run `python ria.py` or `python -m unittest discover -v`. The planner uses no flight controller, external commands or real-world actuation. It is not globally optimal and ROS 2 message adapter is available; middleware execution and Gazebo integration remain unverified.
 
 [![Verify](https://github.com/JVP11/RIA/actions/workflows/verify.yml/badge.svg)](https://github.com/JVP11/RIA/actions/workflows/verify.yml)
+
+## ROS 2 simulation adapter
+
+With a sourced ROS 2 installation containing rclpy and std_msgs, run `python ros2_adapter.py`. It listens for JSON String messages on /ria/scenario and publishes assignment proposals on /ria/assignments. See examples/scenario.json for a sample input. In a separate terminal use `ros2 topic echo /ria/assignments` and publish the sample as a std_msgs/msg/String message. No commands are sent to physical robots; this is a simulation-only planning interface.
+
+`python -m unittest discover -v` checks the pure Python message conversion and allocator. ROS middleware and Gazebo runtime integration have not been verified.
